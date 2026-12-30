@@ -20,13 +20,13 @@ function diagramTeX(id,cover=false) {
     return String.raw`${right?b:a}\,\Big\downarrow\,${right?a:b}`;
   };
   if(!D)return String.raw`\begin{array}{ccc}
-    ${A}&${arrow(f)}&${B}\\[-1pt]
-    &{\scriptstyle ${lab(l)}}\,\searrow&${v(r,true)}\\[-1pt]
+    ${A}&${arrow(f)}&${B}\\[3pt]
+    &{\scriptstyle ${lab(l)}}\,\searrow&${v(r,true)}\\[3pt]
     &&${C}
     \end{array}`;
   return String.raw`\begin{array}{ccc}
-    ${A}&${arrow(f)}&${B}\\[1pt]
-    ${v(l)}&&${v(r,true)}\\[1pt]
+    ${A}&${arrow(f)}&${B}\\[3pt]
+    ${v(l)}&&${v(r,true)}\\[3pt]
     ${C}&${arrow(h)}&${D}
     \end{array}`;
 }
@@ -125,7 +125,7 @@ function fitDisplays(){
  const visible=[...document.querySelectorAll('main .display>.katex-display')].filter(k=>k.clientWidth);
  for(const k of visible)k.style.removeProperty('font-size');
  const sizes=visible.map(k=>[k,(k.parentElement.clientWidth-3)/k.scrollWidth]);
- for(const [k,ratio] of sizes)if(ratio<.99)k.style.fontSize=Math.max(.755,ratio-.009)+'em';
+ for(const [k,ratio] of sizes)if(ratio<.99)k.style.fontSize=Math.max(.755,ratio-.022)+'em';
 }
 let fitFrame;
 function requestFit(){

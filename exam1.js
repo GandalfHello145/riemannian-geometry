@@ -132,7 +132,7 @@ const exam1 = {
         "Compute the antipodal sign",
         "Each line through the origin in $\\R^{n+1}$ meets $S^n$ at exactly $p,-p$. Therefore $P^n(\\R)=S^n/\\{\\mathrm{id},a\\}$, where $a(p)=-p$. This action is free and properly discontinuous. Orient $S^n$ by the rule $\\det(p,v_1,\\ldots,v_n)>0$ for a positive tangent basis.",
         "Since $da_pv_i=-v_i$, the determinant at the image point is",
-        "$$\\begin{aligned}\\det(-p,-v_1,\\ldots,-v_n)&=(-1)^{n+1}\\det(p,v_1,\\ldots,v_n).\\end{aligned}$$",
+        "$$\\begin{aligned}&\\det(-p,-v_1,\\ldots,-v_n)\\\\&\\quad=(-1)^{n+1}\\det(p,v_1,\\ldots,v_n).\\end{aligned}$$",
         "For $n=2$ the sign is $-1$. The sphere is connected, so reversing its orientation everywhere changes both sign tests equally. No invariant orientation exists. For $n=3$ the sign is $+1$, so its orientation descends. Hence $P^2(\\R)$ is nonorientable and $P^3(\\R)$ is orientable."
       ]
     ],
@@ -154,7 +154,7 @@ const exam1 = {
       ],
       [
         "Draw the trajectories and arrows",
-        "$$x^2-y^2=(x+y)(x-y)=uv=(a+b)(a-b)=a^2-b^2.$$",
+        "$$\\begin{aligned}x^2-y^2&=(x+y)(x-y)=uv\\\\&=(a+b)(a-b)=a^2-b^2.\\end{aligned}$$",
         "The origin is fixed. On $y=x$ we have $v=0$, so points move away from the origin as $t$ increases. On $y=-x$ we have $u=0$, so points approach the origin.",
         "For $a^2-b^2>0$ the hyperbolas open left and right. For $a^2-b^2<0$ they open up and down. The signs of $u,v$ stay fixed. As $t$ increases, each branch goes from asymptote $y=-x$ toward $y=x$. For example, the arrow at $(1,0)$ points up."
       ],
@@ -299,13 +299,13 @@ const exam1 = {
         "Compute the catenoid metric",
         "$$\\begin{aligned}C_\\theta&=(-\\cosh s\\sin\\theta,\\cosh s\\cos\\theta,0),\\\\ C_s&=(\\sinh s\\cos\\theta,\\sinh s\\sin\\theta,1).\\end{aligned}$$",
         "Taking Euclidean inner products yields",
-        "$$\\begin{aligned}\\langle C_\\theta,C_\\theta\\rangle&=\\cosh^2s(\\sin^2\\theta+\\cos^2\\theta)=\\cosh^2s,\\\\ \\langle C_\\theta,C_s\\rangle&=\\cosh s\\sinh s(-\\sin\\theta\\cos\\theta+\\cos\\theta\\sin\\theta)=0,\\\\ \\langle C_s,C_s\\rangle&=\\sinh^2s+1=\\cosh^2s.\\end{aligned}$$",
+        "$$\\begin{aligned}\\langle C_\\theta,C_\\theta\\rangle&=\\cosh^2s(\\sin^2\\theta+\\cos^2\\theta)\\\\&=\\cosh^2s,\\\\ \\langle C_\\theta,C_s\\rangle&=\\cosh s\\sinh s\\\\&\\quad\\cdot(-\\sin\\theta\\cos\\theta+\\cos\\theta\\sin\\theta)\\\\&=0,\\\\ \\langle C_s,C_s\\rangle&=\\sinh^2s+1=\\cosh^2s.\\end{aligned}$$",
         "Thus the metric in these parameters is $C^*g_C=\\cosh^2s\\,(d\\theta^2+ds^2)$."
       ],
       [
         "Compute the helicoid metric",
         "$$H_\\theta=(-r\\sin\\theta,r\\cos\\theta,1),\\qquad H_r=(\\cos\\theta,\\sin\\theta,0).$$",
-        "$$\\begin{aligned}\\langle H_\\theta,H_\\theta\\rangle&=r^2\\sin^2\\theta+r^2\\cos^2\\theta+1=r^2+1,\\\\\\langle H_\\theta,H_r\\rangle&=-r\\sin\\theta\\cos\\theta+r\\cos\\theta\\sin\\theta=0,\\\\\\langle H_r,H_r\\rangle&=\\cos^2\\theta+\\sin^2\\theta=1.\\end{aligned}$$",
+        "$$\\begin{aligned}\\langle H_\\theta,H_\\theta\\rangle&=r^2\\sin^2\\theta+r^2\\cos^2\\theta+1\\\\&=r^2+1,\\\\\\langle H_\\theta,H_r\\rangle&=-r\\sin\\theta\\cos\\theta+r\\cos\\theta\\sin\\theta\\\\&=0,\\\\\\langle H_r,H_r\\rangle&=\\cos^2\\theta+\\sin^2\\theta=1.\\end{aligned}$$",
         "Therefore $H^*g_H=(1+r^2)d\\theta^2+dr^2$. Both metric matrices are positive definite, verifying regularity."
       ],
       [

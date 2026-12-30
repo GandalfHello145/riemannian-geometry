@@ -166,12 +166,12 @@ const exam2 = {
       [
         "Write down the connection",
         "For the metric $g=y^{-2}(dx^2+dy^2)$ put $X=\\partial_x$ and $Y=\\partial_y$. From the Christoffel symbols of II.5,",
-        "$$\\nabla_XX=\\frac{Y}{y},\\qquad \\nabla_XY=\\nabla_YX=-\\frac{X}{y},\\qquad \\nabla_YY=-\\frac{Y}{y}.$$"
+        "$$\\begin{aligned}\\nabla_XX&=\\frac{Y}{y},& \\nabla_YY&=-\\frac{Y}{y},\\\\ \\nabla_XY&=\\nabla_YX=-\\frac{X}{y}.\\end{aligned}$$"
       ],
       [
         "Expand the geodesic equation",
         "Along $\\gamma(t)=(x(t),y(t))$ we have $\\dot\\gamma=x'X+y'Y$. Differentiate the two scalar coefficients and then the basis fields.",
-        "$$\\begin{aligned}\n\\frac{D\\dot\\gamma}{dt}\n &=x''X+y''Y+(x')^2\\nabla_XX+(y')^2\\nabla_YY\\\\\n &\\quad+x'y'(\\nabla_XY+\\nabla_YX)\\\\\n &=\\left(x''-\\frac{2x'y'}{y}\\right)X\n +\\left(y''+\\frac{(x')^2-(y')^2}{y}\\right)Y .\n\\end{aligned}$$",
+        "$$\\begin{aligned}\n\\frac{D\\dot\\gamma}{dt}\n &=x''X+y''Y\\\\&\\quad+(x')^2\\nabla_XX+(y')^2\\nabla_YY\\\\\n &\\quad+x'y'(\\nabla_XY+\\nabla_YX)\\\\\n &=\\left(x''-\\frac{2x'y'}{y}\\right)X\\\\\n &\\quad+\\left(y''+\\frac{(x')^2-(y')^2}{y}\\right)Y .\n\\end{aligned}$$",
         "Both components must vanish because $X,Y$ are independent."
       ],
       [

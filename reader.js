@@ -74,7 +74,7 @@ function bookmark(id){
  return `<button class="iconbtn bookmark" data-act="mark" aria-label="${yes?'Remove bookmark':'Bookmark topic'}" title="${yes?'Remove bookmark':'Bookmark topic'}" aria-pressed="${yes}">${icon('save',21)}</button>`
 }
 function margins(id,t) {
- const g=id[0], units=[['definition','Definition'],['analogy','Everyday analogy'],['example','Worked example'],['recall','At the board'],['practice','Self-test']];
+ const g=id[0], units=[['definition','Definition'],['diagram','Diagram'],['analogy','Everyday analogy'],['example','Worked example'],['recall','At the board'],['practice','Self-test']];
  return `<aside class="margin"><div class="label">On this page</div>
  <div class="jump">${units.map(([k,name])=>`<a href="#topic/${id}/${k}" data-jump="${k}">${name}</a>`).join('')}</div>
  <div class="label">Homework</div>
@@ -98,9 +98,13 @@ function lesson(id){
  <p><strong>${isTheorem?'Theorem':'Definition'} ${id}.</strong> ${tx(t.body)}</p>
  <div class="display">${math(t.f,true)}</div>
  </section>
+ <section id="diagram">${routeDiagram(id)}</section>
  <section id="analogy" class="asideNote"><h2>Everyday analogy</h2><p>${tx(q.analogy)}</p></section>
  <section id="example"><h2>Worked example</h2><p class="problem">${tx(q.worked)}</p>
  <div class="stepslot"></div><div class="stepctrl"><button class="btn" data-act="step">Show first step ${icon('next')}</button><button class="quiet" data-act="allsteps">Show all ${q.steps.length} steps</button></div>
+ <details class="reveal board-work"><summary>${icon('right',16)} Full written solution</summary>
+ ${paragraphs(board[id])}
+ <a class="quiet" href="#hw/${t.hw[0]}">Try Homework ${t.hw[0]} · ${tasks[t.hw[0]].t} →</a></details>
  </section>
  <section id="recall"><h2>At the board</h2>
  <p>${tx(t.oral)}</p>
@@ -168,12 +172,12 @@ function questionHTML(item) {
  <span>${itemLabel(n)}</span><div>${tx(q.options[n])}</div>${answered&&(n===0||n===chosen)?icon(n===0?'check':'close'):''}</button>`).join('')}</div>
  ${answered?`<div class="feedback" aria-live="polite"><strong class="${chosen===0?'green':'rust'}">${chosen===0?'Correct.':'The correct answer is '+itemLabel(0)+'.'}</strong>
  ${chosen>0?tx(q.reasons[chosen])+' ':''}${tx(q.reasons[0])}
- <details class="reveal"><summary>${icon('right',15)} Why the other options fail</summary>${item.order.filter(n=>n!==0).map(n=>`<p><b>${itemLabel(n)}.</b> ${tx(q.reasons[n])}</p>`).join('')}</details></div>`:''}</div>`
+ <details class="reveal"><summary>${icon('right',15)} Why the other options fail</summary>${item.order.filter(n=>n!==0).map(n=>`<p><b>${itemLabel(n)}.</b> ${tx(q.reasons[n])}</p>`).join('')}</details>${questionDetails(id,k)}</div>`:''}</div>`
 }
 function localTest(){
  let item=localCards[localIndex], answered=item.choice!==null;
  $('#testArea').innerHTML=`<div class="types">${Object.entries(categories).map(([k,t],i)=>`<button data-local="${i}" aria-pressed="${i===localIndex}">${t}${correct(view[1]+'/'+k)?icon('check',15):''}</button>`).join('')}</div>${questionHTML(item)}
- ${answered?`<div class="stepctrl">${localIndex<2?`<button class="btn" data-local="${localIndex+1}">Next question ${icon('next')}</button>`:`<a class="btn" href="#topic/${ids[ids.indexOf(view[1])+1]||ids[0]}">Next topic ${icon('next')}</a>`}<button class="quiet" data-act="again">Try again</button></div>`:''}`;
+ ${answered?`<div class="stepctrl">${localIndex<2?`<button class="btn" data-local="${localIndex+1}">Next question ${icon('next')}</button>`:`<a class="btn" href="#topic/${ids[ids.indexOf(view[1])+1]||ids[0]}">Next topic ${icon('next')}</a>`}<button class="quiet" data-act="again">Try again</button></div>`:'<div class="stepctrl"><button class="quiet" data-act="skip">Show solution</button></div>'}`;
  $('#count').textContent=result(view[1])+' of 3 correct';
 }
 function record(item,n){
@@ -190,6 +194,7 @@ function practiceHome(){
  ${session&&session.at<session.deck.length?`<p class="cont"><a href="#quiz/play">Resume ${session.title} · question ${session.at+1} of ${session.deck.length} →</a></p>`:''}
  <div class="scope"><label for="scope">Topics</label><select id="scope"><option value="">All 33 topics</option>${Object.keys(groups).map(g=>`<option value="${g}">${g}. ${titles[g]}</option>`).join('')}<option value="saved">Bookmarked topics (${state.marks.length})</option></select></div>
  <div id="quizlist">${practiceList('')}</div>
+ <div class="stepctrl"><a href="#diagrams/A1" class="quiet">Practise diagrams →</a><a href="#hw" class="quiet">Rehearse exam problems →</a></div>
  <p class="fineprint">A topic is complete when your latest answer in each of the three question types is correct. Oral recall is self-assessed separately.</p>
  </article>`
 }
@@ -241,14 +246,16 @@ function playing(){
  </article>`
 }
 function homework(id){
- if(!id)return `<article class="subpage">${head('Homework I–III','Homework','Try each problem before opening the hint. The solutions are short enough to rehearse at the board.')}
+ if(!id)return `<article class="subpage">${head('Homework I–III','Homework','Three problem sets, 28 questions. Each has a hint, a short argument and a full exam solution.')}
+ ${examPractice()}
  ${['I','II','III'].map((g,j)=>`<section class="hwset"><h2>${g}. ${['Manifolds and fields','Metrics and connections','Symmetry and curvature'][j]}</h2>${hwIDs.filter(k=>k.split('.')[0]===g).map(k=>`<a href="#hw/${k}" class="linkrow"><b>${k}</b><span>${tasks[k].t}</span>${state.solved.includes(k)?icon('check'):icon('next')}</a>`).join('')}</section>`).join('')}
  <p class="fineprint">Adapted for oral practice from three Riemannian Geometry problem sets by Martin Hallnäs and Genkai Zhang. Statements are condensed. Solutions are independent study notes.</p></article>`
  let h=tasks[id],n=hwIDs.indexOf(id),solved=state.solved.includes(id);
  return `<article class="subpage"><a class="quiet" href="#hw">← All problems</a><div class="label problemno">Homework ${id}</div><h1>${h.t}</h1>
  <p class="qtext">${tx(h.body)}</p>
  <details class="reveal ruled"><summary>${icon('right')} Hint</summary><p>${tx(h.solution[0])}</p></details>
- <details class="reveal ruled"><summary>${icon('right')} Solution and proof</summary>${steps(h.solution.slice(1))}</details>
+ <details class="reveal ruled"><summary>${icon('right')} Short solution</summary>${steps(h.solution.slice(1))}</details>
+ ${extendedHomework(id)}
  <div class="stepctrl"><button class="${solved?'quiet green':'btn'}" data-act="solved">${icon('check')} ${solved?'Practised · undo':'Mark as practised'}</button></div>
  <div class="label problemno">Related definitions</div>
  <div class="refs related">${h.topics.map(topiclink).join('')}</div>
@@ -298,16 +305,17 @@ function render(){
  $$('dialog[open]').forEach(d=>d.close());
  observer?.disconnect();
  let [page,id,section]=location.hash.slice(1).split('/');
- if(!['topic','map','quiz','hw','plan'].includes(page))page='topic';
+ if(!['topic','map','quiz','hw','plan','diagrams'].includes(page))page='topic';
  if(page==='topic'&&!ids.includes(id))id=state.last;
+ if(page==='diagrams'&&!ids.includes(id))id='A1';
  if(page==='hw'&&!hwIDs.includes(id))id=null;
  if(page==='quiz'&&id!=='play')id=null;
  view=[page,id,section];
  if(page==='topic'){
    focusGroup=id[0];state.last=id;if(!state.read.includes(id))state.read.push(id);save()
  }
- mast(page);$('#main').className=page;
- document.title=(page==='topic'?topics[id].t:page==='hw'&&id?tasks[id].t:{map:'Course map',hw:'Homework',quiz:'Practice',plan:'Study plan'}[page])+' · Riemannian Geometry';
+ mast(page==='diagrams'?'map':page);$('#main').className=page;
+ document.title=(page==='topic'?topics[id].t:page==='hw'&&id?tasks[id].t:{diagrams:'Diagram rehearsal',map:'Course map',hw:'Homework',quiz:'Practice',plan:'Study plan'}[page])+' · Riemannian Geometry';
  if(page==='topic'){
    $('#main').innerHTML=lesson(id);activateFigure(id);
    localIndex=0;localCards=Object.keys(categories).map(k=>card(id+'/'+k));localTest();
@@ -316,12 +324,13 @@ function render(){
    observer=new IntersectionObserver(list=>{for(let obj of list)if(obj.isIntersecting)$$('.jump a').forEach(a=>a.classList.toggle('here',a.dataset.jump===obj.target.id))},{rootMargin:'-11% 0px -58% 0px'});
    $$('.paper section[id]').forEach(s=>observer.observe(s));
  } else if(page==='map'){
-   $('#main').innerHTML=`<div class="mapwrap"><h1>Course map</h1>${courseMap()}</div>`;bindMap();
+   $('#main').innerHTML=`<div class="mapwrap"><div class="maphead"><h1>Course map</h1><a href="#diagrams/A1" class="quiet">Practise diagrams →</a></div>${courseMap()}</div>`;bindMap();
  } else if(page==='hw')$('#main').innerHTML=homework(id);
+ else if(page==='diagrams')$('#main').innerHTML=diagramDrill(id);
  else if(page==='quiz')$('#main').innerHTML=id?playing():practiceHome();
  else $('#main').innerHTML=plan();
  window.scrollTo(0,0);
- if(section&&page==='topic'&&['definition','example','analogy','practice','recall'].includes(section))document.getElementById(section)?.scrollIntoView();
+ if(section&&page==='topic'&&['definition','diagram','example','analogy','practice','recall'].includes(section))document.getElementById(section)?.scrollIntoView();
  $('#main').focus({preventScroll:true})
 }
 document.addEventListener('change',e=>{if(e.target.id==='scope')$('#quizlist').innerHTML=practiceList(e.target.value)});
@@ -345,7 +354,8 @@ document.addEventListener('click',e=>{
     record(localCards[localIndex],n);localTest();
     let side=$('.side'),sy=side.scrollTop;side.innerHTML=sidebar();side.scrollTop=sy;
    }else{record(session.deck[session.at],n);$('#main').innerHTML=playing()}
-   $('.feedback')?.scrollIntoView({block:'nearest'});return
+   if(n===-1) $('.examfeedback').open=true;
+   $('.feedback')?.scrollIntoView({block:n===-1?'start':'nearest'});return
  }
  if('recall'in d){
    const item=session.deck[session.at];item.choice=+d.recall;
@@ -377,6 +387,6 @@ document.addEventListener('keydown',e=>{
  if(view[0]==='quiz'&&view[1]==='play'&&/^[123]$/.test(e.key))$$('.choice')[Number(e.key)-1]?.click();
 });
 window.addEventListener('hashchange',render);
-window.addEventListener('beforeprint',()=>{if(view[0]==='topic'){showSteps(bank[view[1]].steps.length);$('#recall details').open=true}});
+window.addEventListener('beforeprint',()=>{if(view[0]==='topic'){showSteps(bank[view[1]].steps.length);$('#recall details').open=true; $('.board-work').open=true; $('.equation-check').open=true}});
 render();
 

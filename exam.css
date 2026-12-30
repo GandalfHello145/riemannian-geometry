@@ -1,0 +1,76 @@
+/* Diagrams and worked solutions share the text measure of the article. */
+.maphead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:12px}
+.maphead h1{grid-column:2;margin:0}
+.maphead .quiet{justify-self:end}
+.routes{padding:18px 0 12px;border-block:1px solid var(--line)}
+.routes h3{font:400 26px/1.26 var(--display);margin-top:3px}
+.routes .line .quiet{font-size:13px}
+.routes .line .label{color:var(--blue)}
+.route-picture{padding:0 10px}
+.routes .display{margin:0 auto}
+.routes p{margin:0}
+.display.derivation{padding:3px 0;scrollbar-color:#abbac7 transparent}
+.display.derivation .katex-display{margin:.47em 0}
+.route-picture .display.derivation{font-size:1.13em;padding:8px 0 10px}
+.routes .equation-check>summary{font-size:16px;width:auto;padding:10px 0 5px}
+.routes .equation-check p{margin:5px 0}
+.diagram-note .routes{border:0;padding:4px 0}
+.diagram-note .reveal:not([open]) summary svg{transform:none}
+.drill .routes{margin-top:25px}
+.board-work{margin-top:10px}
+.board-work .quiet{display:block;text-align:left}
+.board-work>summary,.examfeedback>summary{font-size:17px}
+.fullproof{border-bottom:1px solid var(--line)}
+.fullproof>summary,.proofLine>summary,.proofTools{display:flex;align-items:center;gap:6px;color:var(--blue)}
+.fullproof>summary{font-size:20px;padding:14px 0}
+.fullproof>summary small{margin-left:auto;color:var(--muted);font:13px var(--ui)}
+.fullproof[open]>summary svg{transform:rotate(90deg)}
+.proofTools{padding:0 0 15px;gap:10px 22px;flex-wrap:wrap}
+.proofTools button:last-child{margin-left:auto}
+.proofLine{border-top:1px solid var(--line)}
+.proofLine>summary{gap:10px;align-items:baseline;color:var(--ink);font-weight:bold;line-height:1.4;padding:15px 0}
+.proofLine>summary .counter{min-width:1.55em;font-weight:400;color:var(--blue)}
+.proofLine>summary svg{margin-left:auto;align-self:center;color:var(--blue)}
+.proofLine[open]>summary svg{transform:rotate(180deg)}
+.work{padding:0 0 18px 2.1em}
+.work p+p,.work .display+p{margin-top:10px}
+.work .nextLine{margin-top:5px}
+.proofLine:has(+.proofLine[open]) .nextLine{display:none}
+.examcheck{border-top:1px solid var(--line);padding:17px 0;font-style:italic}
+.examcheck strong,.examcheck .katex{font-style:normal}
+.examPractice{border-block:1px solid var(--line);padding:20px 0 24px}
+.examPractice p{margin-top:9px}
+.examPractice .stepctrl{margin-top:12px}
+:is(.fullproof,.board-work,.examfeedback,.routes) p .katex-html{overflow-wrap:normal}
+@media(max-width:680px){
+ .maphead{display:flex;justify-content:space-between;gap:14px}
+ .maphead .quiet{font-size:12px}
+ .routes h3{font-size:23px}
+ .route-picture{padding:0}
+ .work{padding-left:0}
+ .proofLine>summary{gap:6px}
+ .proofLine>summary .counter{min-width:1.3em}
+ .proofTools{gap:6px 15px}
+ .proofTools button,.fullproof>summary small{font-size:12px}
+ .fullproof>summary{font-size:18px}
+ .proofLine .work .display{font-size:.98em}
+}
+@media(max-width:365px){.maphead{flex-direction:column;gap:4px}.proofTools button:last-child{margin-left:0}}
+@media print{
+ html{scroll-padding-top:0}
+ .proofTools,summary svg,.fullproof>summary small,.exam-print .subpage>:is(.reveal,.related,.problemno:not(:first-of-type)){display:none!important}
+ .exam-print .subpage h1{font-size:22pt;margin:5px 0 12px}
+ .exam-print .subpage .problemno{margin-top:0}
+ .exam-print .subpage .qtext,.exam-print .fullproof>summary{font-size:12pt}
+ .proofLine>summary{padding:7px 0;break-after:avoid}
+ .work{padding:0 0 7px 1.65em}
+ .work p{orphans:2;widows:2}
+ .work p+p,.work .display+p{margin-top:5px}
+ .display,.examcheck,.route-picture{break-inside:avoid}
+ .paper .display,.subpage .display{font-size:1em;overflow:visible}
+ .display.derivation .katex-display{margin:.3em 0}
+ .reveal>summary,.fullproof>summary,.proofLine>summary,.routes h3{break-after:avoid}
+ .paper .routes h3{font-size:15pt}
+ .display .katex-display{font-size:1em!important}
+ .board-work>summary,.equation-check>summary{font-size:11pt}
+}

@@ -4,6 +4,8 @@
 
 A set of interactive notes for oral examination practice. The first page takes a point in a parameter disk to its image on the upper hemisphere. Drag the point or focus the disk and use the arrow keys.
 
+[Download the offline edition](https://github.com/GandalfHello145/riemannian-geometry/raw/refs/heads/main/offline.zip). Unzip the file and open `Riemannian_Geometry.html` in your browser. The diagrams, fonts and exercises work without internet access. Progress is stored separately for the offline copy and the live site.
+
 ## Study routes
 
 - **Study** follows the 33 topics in order. Each has a definition or theorem, an everyday analogy, a worked example with individual steps, an oral prompt, a takeaway and three questions.
@@ -17,6 +19,8 @@ Use the slash key to search. Bookmarks, the current practice session and results
 ## Run or publish
 
 Open index.html in a modern browser or serve this directory as a static site. There is no build step. GitHub Pages can serve the root of the main branch. Direct links use fragment routes such as #topic/A3, #map, #quiz, #hw/III.7 and #plan.
+
+To refresh the offline edition after editing, run `python3 offline.py` and commit the new `offline.zip`. Only the Python standard library is needed.
 
 ## Editorial conventions
 

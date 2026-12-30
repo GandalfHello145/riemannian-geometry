@@ -132,16 +132,16 @@ const diagrams = {
   "B4": {
     "name": "Moving a vector to the same point",
     "arrows": [
-      "TM",
+      "TU",
       "d\\varphi_t",
-      "TM",
+      "TV",
       "\\pi",
       "\\pi",
-      "M",
+      "U",
       "\\varphi_t",
-      "M"
+      "V"
     ],
-    "prompt": "For the local flow of $X$, restrict all arrows to their domains and take $q_t=\\varphi_{-t}(p)$. Why can we subtract $(d\\varphi_t)_{q_t}Y(q_t)$ from $Y(p)$?",
+    "prompt": "For the local flow of $X$, put $V=\\varphi_t(U)$ and $q_t=\\varphi_{-t}(p)$ for $p\\in V$. Why can we subtract $(d\\varphi_t)_{q_t}Y(q_t)$ from $Y(p)$?",
     "eq": "\\pi\\big((d\\varphi_t)_{q_t}Y(q_t)\\big)=p",
     "answer": "The lower path sends $q_t$ to $p$. Commutativity puts the transported vector over that same point. Differentiate $Y(p)-(d\\varphi_t)_{q_t}Y(q_t)$ at zero to obtain $[X,Y](p)$. Reversing the difference reverses the sign."
   },
@@ -149,7 +149,7 @@ const diagrams = {
     "name": "Pulling back a form",
     "arrows": [
       "(T_pM)^k",
-      "(dF_p)^k",
+      "(dF_p)^{\\times k}",
       "(T_qN)^k",
       "(F^*\\omega)_p",
       "\\omega_q",
@@ -223,7 +223,7 @@ const diagrams = {
     "name": "The induced metric",
     "arrows": [
       "(T_pM)^2",
-      "(dF_p)^2",
+      "(dF_p)^{\\times 2}",
       "(T_qN)^2",
       "(F^*h)_p",
       "h_q",
@@ -297,7 +297,7 @@ const diagrams = {
       "\\X(M)^2",
       "T",
       "\\X(M)",
-      "\\mathrm{ev}_p^2",
+      "\\mathrm{ev}_p^{\\times2}",
       "\\mathrm{ev}_p",
       "(T_pM)^2",
       "T_p",
@@ -370,12 +370,12 @@ const diagrams = {
     "arrows": [
       "I",
       "t\\mapsto tv",
-      "T_pM",
+      "\\mathcal D_p",
       "\\gamma_v",
       "\\exp_p",
       "M"
     ],
-    "prompt": "For every $t$ in the common domain, what is the image of the line $t\\mapsto tv$?",
+    "prompt": "Let $\\mathcal D_p\\subseteq T_pM$ be the domain of $\\exp_p$ and take $I$ with $tv\\in\\mathcal D_p$. What is the image of this radial line?",
     "eq": "\\exp_p(tv)=\\gamma_v(t)",
     "answer": "The curve $s\\mapsto\\gamma_v(ts)$ starts at $p$ with velocity $tv$ and solves the geodesic equation. By uniqueness it equals $\\gamma_{tv}(s)$. Evaluate at $s=1$."
   },
@@ -387,11 +387,11 @@ const diagrams = {
       "S_r(p)",
       "i",
       "j",
-      "T_pM",
+      "B_\\rho(0)",
       "\\exp_p",
       "M"
     ],
-    "prompt": "Work inside the injectivity radius, restricting the lower map to its domain. What does differentiating this square tell us about the angular direction?",
+    "prompt": "Choose $0<r<\\rho$ below the injectivity radius, with $i$ and $j$ the inclusions. What does differentiating this square tell us about the angular direction?",
     "eq": "(d\\exp_p)_v\\circ di_v=dj_{\\exp_pv}\\circ d(\\exp_p\\vert_{S_r})_v",
     "answer": "The image of a sphere tangent vector stays tangent to the geodesic sphere. Gauss’s lemma then proves orthogonality to the radial velocity. The square alone does not establish a metric identity."
   },
@@ -415,7 +415,7 @@ const diagrams = {
       "(T_pM)^3",
       "R^M_p",
       "T_pM",
-      "(dF_p)^3",
+      "(dF_p)^{\\times 3}",
       "dF_p",
       "(T_qN)^3",
       "R^N_q",
@@ -458,12 +458,12 @@ const diagrams = {
     "arrows": [
       "I",
       "s\\mapsto tv(s)",
-      "T_pM",
+      "\\mathcal D_p",
       "s\\mapsto F(t,s)",
       "\\exp_p",
       "M"
     ],
-    "prompt": "Fix $t$ and vary $s$ near zero. If $v(0)=v$ and $v'(0)=w$, which tangent vector does the upper path produce?",
+    "prompt": "Fix $t$ and vary $s$ near zero with $tv(s)$ in the domain $\\mathcal D_p$ of $\\exp_p$. If $v(0)=v$ and $v^{\\prime}(0)=w$, which tangent vector does the upper path produce?",
     "eq": "J(t)=\\partial_s F(t,0)=(d\\exp_p)_{tv}(tw)",
     "answer": "The base point is fixed and the initial velocity varies. The derivative of $tv(s)$ is $tw$. Retaining $t$ gives $J(0)=0$ and $DJ/dt(0)=w$."
   },
@@ -472,12 +472,12 @@ const diagrams = {
     "arrows": [
       "S^1",
       "u\\mapsto ru",
-      "T_pM",
+      "B_\\rho(0)",
       "c_r",
       "\\exp_p",
       "M"
     ],
-    "prompt": "For small $r>0$ take $S^1$ to be the unit circle in $T_pM$. What quantity must you integrate to measure the image?",
+    "prompt": "For $0<r<\\rho$ in a normal ball, take $S^1$ to be the unit circle in $T_pM$. What quantity must you integrate to measure the image?",
     "eq": "L_r=\\int_0^{2\\pi}\\lVert(d\\exp_p)_{ru(\\theta)}(ru'(\\theta))\\rVert\\,d\\theta",
     "answer": "Differentiate $c_r(u(\\theta))=\\exp_p(ru(\\theta))$ in the angle. The resulting angular Jacobi field has length $r-K(p)r^3/6+o(r^3)$. Integration gives the factor $\\pi/3$."
   }

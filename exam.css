@@ -74,3 +74,19 @@
  .display .katex-display{font-size:1em!important}
  .board-work>summary,.equation-check>summary{font-size:11pt}
 }
+
+/* Labelled diagrams. The text stays selectable, including during rehearsal. */
+.cd-measure{font:1.13em/1.12 var(--serif);padding:1.08em 0;max-width:100%;break-inside:avoid}
+.cd-frame{margin:auto;min-height:1em}
+.cd-figure{position:relative;transform-origin:top left;min-width:1em;visibility:hidden}
+.cd-figure.arranged{visibility:visible}
+.cd-object,.cd-label{position:absolute;width:max-content;white-space:nowrap;transform:translate(-50%,-50%);line-height:1.1}
+.cd-object>.katex,.cd-label>.katex{font-size:1em}
+.cd-label{font-size:.77em}
+.cd-figure[data-covered=true] .cd-label .katex{visibility:hidden}
+.cd-figure[data-covered=true] .cd-label::after{position:absolute;content:"?";font-style:italic;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--blue)}
+.cd-ray{position:absolute;display:block;height:0;transform-origin:0 50%;border-top:1.05px solid currentColor}
+.cd-ray::before,.cd-ray::after{content:"";position:absolute;right:-.02em;height:.26em;width:.47em;border-color:currentColor;border-style:solid;border-width:0}
+.cd-ray::before{top:calc(-.26em - 1px);border-bottom-width:1.05px;border-bottom-left-radius:90% 100%}
+.cd-ray::after{top:-1px;border-top-width:1.05px;border-top-left-radius:90% 100%}
+@media print{.cd-ray,.cd-ray::before,.cd-ray::after{color:black}.cd-measure{padding:.75em 0}}

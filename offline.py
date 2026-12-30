@@ -20,7 +20,7 @@ def embed(match):
 
 
 html = re.sub(
-    r'<link rel="stylesheet" href="([\w.]+)">|<script src="([\w.]+)"></script>',
+    r'<link rel="stylesheet" href="([\w.-]+)">|<script src="([\w.-]+)"></script>',
     embed,
     read("index.html"),
 )

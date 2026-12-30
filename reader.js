@@ -7,7 +7,7 @@ const reading={A:['Manifolds, pp. 1–15','Ch. 0, §§ 2–4'],B:['Vector fields
 const categories={definition:'Definition',exercise:'Exercise',proof:'Proof'};
 const allKeys=ids.flatMap(id=>Object.keys(categories).map(k=>id+'/'+k));
 const storageKey='riemann-notebook-v1';
-const initial={scores:{},marks:[],read:[],solved:[],recalled:{},last:'A1',session:null};
+const initial={scores:{},marks:[],read:[],solved:[],variants:[],recalled:{},last:'A1',session:null};
 let state=structuredClone(initial),stored=true,focusGroup='',view=[],session;
 try{Object.assign(state,JSON.parse(localStorage.getItem(storageKey)||'{}'))}catch{stored=false}
 if(!ids.includes(state.last))state.last='A1';
@@ -246,21 +246,11 @@ function playing(){
  </article>`
 }
 function homework(id){
- if(!id)return `<article class="subpage">${head('Homework I–III','Homework','Three problem sets, 28 questions. Each has a hint, a short argument and a full exam solution.')}
+ if(!id)return `<article class="subpage">${head('Homework I–III','Homework','Three problem sets with 28 original questions and 28 practice variants.')}
  ${examPractice()}
- ${['I','II','III'].map((g,j)=>`<section class="hwset"><h2>${g}. ${['Manifolds and fields','Metrics and connections','Symmetry and curvature'][j]}</h2>${hwIDs.filter(k=>k.split('.')[0]===g).map(k=>`<a href="#hw/${k}" class="linkrow"><b>${k}</b><span>${tasks[k].t}</span>${state.solved.includes(k)?icon('check'):icon('next')}</a>`).join('')}</section>`).join('')}
- <p class="fineprint">Adapted for oral practice from three Riemannian Geometry problem sets by Martin Hallnäs and Genkai Zhang. Statements are condensed. Solutions are independent study notes.</p></article>`
- let h=tasks[id],n=hwIDs.indexOf(id),solved=state.solved.includes(id);
- return `<article class="subpage"><a class="quiet" href="#hw">← All problems</a><div class="label problemno">Homework ${id}</div><h1>${h.t}</h1>
- <p class="qtext">${tx(h.body)}</p>
- <details class="reveal ruled"><summary>${icon('right')} Hint</summary><p>${tx(h.solution[0])}</p></details>
- <details class="reveal ruled"><summary>${icon('right')} Short solution</summary>${steps(h.solution.slice(1))}</details>
- ${extendedHomework(id)}
- <div class="stepctrl"><button class="${solved?'quiet green':'btn'}" data-act="solved">${icon('check')} ${solved?'Practised · undo':'Mark as practised'}</button></div>
- <div class="label problemno">Related definitions</div>
- <div class="refs related">${h.topics.map(topiclink).join('')}</div>
- <nav class="leafnav">${n?`<a href="#hw/${hwIDs[n-1]}">← ${hwIDs[n-1]}</a>`:'<a href="#hw">All problems</a>'}
- ${n<hwIDs.length-1?`<a href="#hw/${hwIDs[n+1]}">${hwIDs[n+1]} →</a>`:'<a href="#quiz">Practice →</a>'}</nav></article>`
+ ${['I','II','III'].map((g,j)=>`<section class="hwset"><h2>${g}. ${['Manifolds and fields','Metrics and connections','Symmetry and curvature'][j]}</h2>${hwIDs.filter(k=>k.split('.')[0]===g).map(k=>`<div class="problem-row"><a href="#hw/${k}" class="linkrow"><b>${k}</b><span>${tasks[k].t}</span>${state.solved.includes(k)?icon('check'):''}</a><a href="#hw/${k}/variant" class="quiet" aria-label="Variant ${k} · ${esc(parallel[k].title)}">${state.variants.includes(k)?icon('check',15):''}Variant ${icon('next',15)}</a></div>`).join('')}</section>`).join('')}
+ <p class="fineprint">Adapted for oral practice from three Riemannian Geometry problem sets by Martin Hallnäs and Genkai Zhang. The original statements are condensed. The variants and solutions are independent practice material.</p></article>`
+ return homeworkArticle(id)
 }
 function plan(){
  const days=[
@@ -270,7 +260,7 @@ function plan(){
  ];
  let next=ids.find(i=>!done(i));
  return `<article class="subpage">${head('Three days','Ready for Friday','Two days for a first pass, then a shorter oral rehearsal. Take a break about once an hour.')}
- <div class="tally"><strong>${ids.filter(done).length} / 33 topics</strong><span>${sumCorrect()} / 99 questions · ${state.solved.length} / 28 problems</span></div>
+ <div class="tally"><strong>${ids.filter(done).length} / 33 topics</strong><span>${sumCorrect()} / 99 questions · ${state.solved.length} / 28 problems · ${state.variants.length} / 28 variants</span></div>
  <progress value="${sumCorrect()}" max="99"></progress>
  <div class="stepctrl">${next?`<a class="btn" href="#topic/${next}">Continue with ${next} ${icon('next')}</a>`:''}${needs().length?`<button class="quiet" data-deck="retry">Review mistakes (${needs().length})</button>`:''}<button class="quiet" data-act="saved">Bookmarks (${state.marks.length})</button></div>
  ${days.map(([day,name,part,units,note],i)=>`<section class="day"><div class="label">Day ${i+1} · ${day}</div><h2>${name}</h2>
@@ -295,7 +285,8 @@ function search(saved=false){
  function filter(){
    let a=$('#query').value.toLowerCase().trim();
    const matches=data.filter(k=>[k,(topics[k]||tasks[k]).t,aliases[k]||'',topics[k]?titles[k[0]]:'Homework'].join(' ').toLowerCase().includes(a));
-   $('#hits').innerHTML=matches.map(k=>`<a class="linkrow" href="#${topics[k]?'topic':'hw'}/${k}"><b>${k}</b><span>${(topics[k]||tasks[k]).t}</span>${icon('next',16)}</a>`).join('')||`<p>${saved&&!data.length?'Use the bookmark beside a topic title to save it here.':'No matches. Try a topic name or II.6.'}</p>`
+   const variants=saved||!a?[]:hwIDs.filter(k=>('variant '+k+'′ '+parallel[k].title).toLowerCase().includes(a));
+   $('#hits').innerHTML=(matches.map(k=>`<a class="linkrow" href="#${topics[k]?'topic':'hw'}/${k}"><b>${k}</b><span>${(topics[k]||tasks[k]).t}</span>${icon('next',16)}</a>`).join('')+variants.map(k=>`<a class="linkrow" href="#hw/${k}/variant"><b>${k}′</b><span>${esc(parallel[k].title)}<small>Practice variant</small></span>${icon('next',16)}</a>`).join(''))||`<p>${saved&&!data.length?'Use the bookmark beside a topic title to save it here.':'No matches. Try a topic name or II.6.'}</p>`
  }
  $('#query').oninput=filter;$('#query').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#hits a')?.click()}};filter();
  d.showModal();$('#query').focus()
@@ -332,6 +323,11 @@ function render(){
  window.scrollTo(0,0);
  if(section&&page==='topic'&&['definition','diagram','example','analogy','practice','recall'].includes(section))document.getElementById(section)?.scrollIntoView();
  $('#main').focus({preventScroll:true})
+ if(page==='hw'&&id&&['variant','variant-solution'].includes(section)){
+   $('#variant').focus({preventScroll:true});
+   const jump=()=>{if(view[0]==='hw'&&view[1]===id&&view[2]===section)$('#variant')?.scrollIntoView()};
+   jump();document.fonts.ready.then(jump)
+ }
 }
 document.addEventListener('change',e=>{if(e.target.id==='scope')$('#quizlist').innerHTML=practiceList(e.target.value)});
 document.addEventListener('click',e=>{

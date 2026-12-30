@@ -21,7 +21,7 @@ const tasks = {
       "A2",
       "A3"
     ],
-    "body": "Realize $G_{2,n}(\\R)$ as a compact quotient. Normalize an invertible minor, verify the changes of coordinates and find $\\dim G_{k,n}$.",
+    "body": "Let $V$ be the space of real $2\\times n$ matrices of full row rank, with $n\\ge2$. Identify its quotient by changes of row basis with $G_{2,n}(\\R)$. Prove compactness, construct charts by normalizing a minor, and check their transition maps. Deduce $\\dim G_{k,n}(\\R)$.",
     "solution": [
       "Represent a plane by the rows of a matrix. Changing its ordered basis multiplies the matrix on the left.",
       "A $2\\times n$ matrix has rank two exactly when some $2\\times2$ minor is nonzero. These open conditions cover the full-rank set. Matrices span the same row space exactly when they differ by left multiplication by an element of $\\mathrm{GL}_2(\\mathbb R)$, giving the quotient $G_{2,n}(\\mathbb R)$.",
@@ -53,7 +53,7 @@ const tasks = {
       "A2",
       "A6"
     ],
-    "body": "For a free, properly discontinuous action by diffeomorphisms, relate orientability of $M/G$ to a $G$-invariant orientation of $M$. Compare $P^2(\\R)$ and $P^3(\\R)$.",
+    "body": "Let a group $G$ act freely and properly discontinuously by diffeomorphisms on $M$. Show that $M/G$ is orientable exactly when $M$ admits a $G$-invariant orientation. Apply this criterion to the antipodal quotient of $S^n$. Compare $P^2(\\R)$ and $P^3(\\R)$.",
     "solution": [
       "Use the quotient projection as a local diffeomorphism and ask whether an orientation depends on the chosen lift.",
       "For the covering action let $\\pi:M\\to M/G$ denote the projection. Pull back an orientation of $M/G$ by declaring a basis positive when $d\\pi$ sends it to a positive basis. Since $\\pi\\circ g=\\pi$, every $g\\in G$ preserves the pulled-back orientation.",
@@ -70,7 +70,7 @@ const tasks = {
       "B2",
       "B3"
     ],
-    "body": "Find the flow of $X=y\\partial_x+x\\partial_y$, sketch its trajectories near the origin and construct coordinates straightening $X$ near $(1,0)$.",
+    "body": "On $\\R^2$, start the integral curve of $X=y\\partial_x+x\\partial_y$ at $(a,b)$. Compute the flow, describe its trajectories near the origin and construct coordinates straightening $X$ near $(1,0)$.",
     "solution": [
       "For $X=y\\partial_x+x\\partial_y$, add and subtract the two differential equations to isolate growth and decay.",
       "For $(x(0),y(0))=(a,b)$ the equations $x'=y$, $y'=x$ give $(x+y)'=x+y$ and $(x-y)'=-(x-y)$. Thus $x+y=(a+b)e^t$ and $x-y=(a-b)e^{-t}$.",
@@ -127,7 +127,7 @@ const tasks = {
       "C4",
       "C5"
     ],
-    "body": "Suppose $X\\ne0$ and $\\operatorname{curl}X=0$ on an open subset of $\\R^3$. Prove $X^\\perp$ is involutive and find its leaves using a local potential.",
+    "body": "Let $X$ be smooth and nowhere zero on an open subset of $\\R^3$, with $\\operatorname{curl}X=0$. Prove that $X^\\perp$ is involutive. Construct a local potential and identify the integral surfaces in terms of its levels.",
     "solution": [
       "Convert orthogonality to the kernel of a one-form. In three dimensions curl records the coefficients of its exterior derivative.",
       "For $X=(P,Q,R)$ put $\\omega=P\\,dx+Q\\,dy+R\\,dz$. Then $\\omega(V)=\\langle X,V\\rangle$ and $\\Delta=\\ker\\omega$ has rank two because $X$ never vanishes.",
@@ -143,7 +143,7 @@ const tasks = {
       "D1",
       "D2"
     ],
-    "body": "Parametrize the two surfaces and compare their induced metrics. Prove local isometry. Can there be a global isometry?",
+    "body": "Consider the catenoid $x^2+y^2=\\cosh^2 z$ and the helicoid swept out by the horizontal line at height $\\theta$ making angle $\\theta$ with the $x$-axis. Parametrize both surfaces, compute the induced metrics and exhibit a local isometry. Can they be globally isometric?",
     "solution": [
       "Use the catenoid height as a parameter and set the helicoid’s signed radius equal to its hyperbolic sine.",
       "Parametrize the catenoid by $C(\\theta,s)=(\\cosh s\\cos\\theta,\\cosh s\\sin\\theta,s)$ and the helicoid by $H(\\theta,r)=(r\\cos\\theta,r\\sin\\theta,\\theta)$.",
@@ -179,7 +179,7 @@ const tasks = {
       "F1",
       "F4"
     ],
-    "body": "Use $u=\\int_0^x\\sqrt{g(s)}\\,ds$ to flatten the metric. When is the image all of $\\R$? Check $x(t)=\\tan t$ for $g(x)=(1+x^2)^{-2}$.",
+    "body": "On $\\R$ let $ds^2=g(x)\\,dx^2$ with $g>0$ smooth. Use $u(x)=\\int_0^x\\sqrt{g(s)}\\,ds$ to flatten the metric. When is the image all of $\\R$? Check whether $x(t)=\\tan t$ is a unit-speed geodesic for $g(x)=(1+x^2)^{-2}$ and determine its maximal interval through $0$.",
     "solution": [
       "Start with the arc length coordinate. Check its image before claiming a global isometry onto the whole real line.",
       "For $ds^2=g(x)\\,dx^2$ with $g>0$ smooth, set $u(x)=\\int_0^x\\sqrt{g(s)}\\,ds$. Since $u'=\\sqrt g>0$, $u$ is a diffeomorphism onto its image, with $du^2=g(x)\\,dx^2$.",
@@ -215,7 +215,7 @@ const tasks = {
       "D2",
       "E3"
     ],
-    "body": "Apply II.2 at each time to prove that $\\ip{\\nabla_YX}{Y}=0$ for every $Y$ implies that the flow consists of local isometries.",
+    "body": "Let $X$ be a vector field on a Riemannian manifold with Levi-Civita connection $\\nabla$. Assume $\\ip{\\nabla_Y X}{Y}=0$ at every point for every tangent vector $Y$. Apply the length derivative from II.2 at each time to prove that the local flow acts by isometries on its domains.",
     "solution": [
       "For the flow of $X$, restart the length calculation at an arbitrary time $t$. A zero derivative at the initial time alone would not prove constancy.",
       "Fix $v\\in T_pM$, put $q=\\varphi_t(p)$ and $w=(d\\varphi_t)_pv$. Write $h(t)=\\lvert w\\rvert^2$. The flow law gives $h(t+s)=\\lvert(d\\varphi_s)_qw\\rvert^2$ for small $s$.",
@@ -233,7 +233,7 @@ const tasks = {
       "E2",
       "E4"
     ],
-    "body": "Prove that an isometry $F$ preserves the Riemannian connection. Which two properties let you invoke uniqueness?",
+    "body": "Let $F:(M_1,g_1)\\to(M_2,g_2)$ be an isometry, and let $\\nabla^{(i)}$ be the respective Levi-Civita connections. Prove $F_*(\\nabla^{(1)}_XY)=\\nabla^{(2)}_{F_*X}(F_*Y)$. Which two properties let you invoke uniqueness?",
     "solution": [
       "Bring the connection on the target back to the source by the isometry. Check the two properties that determine the Riemannian connection.",
       "For $F:M_1\\to M_2$ an isometry, write $F_*X=dF\\circ X\\circ F^{-1}$ and define $D_XY=(F^{-1})_*(\\nabla^{(2)}_{F_*X}F_*Y)$. This is a connection since $F_*(fY)=(f\\circ F^{-1})F_*Y$ and $(F_*X)(f\\circ F^{-1})=(Xf)\\circ F^{-1}$.",
@@ -267,7 +267,7 @@ const tasks = {
       "G1",
       "G2"
     ],
-    "body": "Check $\\gamma(t)=(0,e^t)$, rule out nonconstant horizontal geodesics and compute $R(\\pa_x,\\pa_y)\\pa_x$. Deduce the curvature.",
+    "body": "In the upper half-plane with metric $y^{-2}(dx^2+dy^2)$, derive the geodesic equations. Check $\\gamma(t)=(0,e^t)$, rule out nonconstant horizontal geodesics and compute $R(\\pa_x,\\pa_y)\\pa_x$. Deduce the sectional curvature in do Carmo’s convention.",
     "solution": [
       "Use the coefficients of $y^{-2}(dx^2+dy^2)$ in II.5. For curvature keep do Carmo’s order of the two covariant derivatives.",
       "Write $X=\\partial_x$, $Y=\\partial_y$. Then $\\nabla_XX=Y/y$, $\\nabla_XY=\\nabla_YX=-X/y$, and $\\nabla_YY=-Y/y$. The geodesic equations are $x''-2x'y'/y=0$ and $y''+((x')^2-(y')^2)/y=0$.",
@@ -300,7 +300,7 @@ const tasks = {
       "F1",
       "G2"
     ],
-    "body": "For $ds^2=y^\\alpha(dx^2+dy^2)$ compute $\\Gamma^k_{ij}$ and $K(0,y)$. Test completeness both at $y=0$ and as $y\\to\\infty$.",
+    "body": "On the upper half-plane let $ds^2=y^\\alpha(dx^2+dy^2)$ for $\\alpha\\in\\R$. Compute $\\Gamma^k_{ij}$ and $K(0,y)$. Test completeness at $y=0$ and as $y\\to\\infty$, and prove completeness for every exponent that survives both tests.",
     "solution": [
       "For $ds^2=y^\\alpha(dx^2+dy^2)$ put $a=\\alpha/(2y)$. Check both ends of a vertical line, then prove sufficiency for the surviving exponent.",
       "With $X=\\partial_x$, $Y=\\partial_y$, the only nonzero metric derivatives for $\\alpha\\ne0$ are $\\partial_y g_{xx}=\\partial_y g_{yy}=2a y^\\alpha$. The Christoffel formula gives $\\nabla_XX=-aY$, $\\nabla_XY=\\nabla_YX=aX$, $\\nabla_YY=aY$.",
@@ -355,7 +355,7 @@ const tasks = {
       "C4",
       "C5"
     ],
-    "body": "For $X=\\pa_x-y\\pa_t$, $Y=\\pa_y+x\\pa_t$, test involutivity. Find a defining one-form. Can it be closed?",
+    "body": "On $\\R^3$ with coordinates $(x,y,t)$ let $X=\\pa_x-y\\pa_t$ and $Y=\\pa_y+x\\pa_t$. Test the distribution $\\Delta=\\operatorname{span}(X,Y)$ for involutivity. Find a nowhere-zero one-form with kernel $\\Delta$. Can any such form be closed?",
     "solution": [
       "A one-form annihilating the two given fields can be found by setting its $dt$ coefficient equal to one. Compare its exterior derivative with the bracket.",
       "For $X=\\partial_x-y\\partial_t$ and $Y=\\partial_y+x\\partial_t$, the bracket has only a $t$ component, $X(x)-Y(-y)=2$. Thus $[X,Y]=2\\partial_t$. No nonzero combination of $X,Y$ has both $x$ and $y$ components zero, so their span fails involutivity.",
@@ -406,7 +406,7 @@ const tasks = {
       "E2",
       "E4"
     ],
-    "body": "Prove that $T(X,Y)$ depends at a point only on the tangent vectors there. Show linearity over functions in both arguments.",
+    "body": "For an affine connection $\\nabla$, define its torsion by $T(X,Y)=\\nabla_XY-\\nabla_YX-[X,Y]$. Prove linearity over smooth functions in each slot and deduce that the value at a point depends only on the two tangent vectors there.",
     "solution": [
       "Expand $T(X,Y)=\\nabla_XY-\\nabla_YX-[X,Y]$ after multiplying one field by a smooth function $f$.",
       "Using $[fX,Y]=f[X,Y]-(Yf)X$ gives $T(fX,Y)=f\\nabla_XY-(Yf)X-f\\nabla_YX-f[X,Y]+(Yf)X=fT(X,Y)$.",
@@ -436,7 +436,7 @@ const tasks = {
       "G1",
       "G3"
     ],
-    "body": "Prove symmetry of $Q(X,Y)=\\Tr R(X,\\cdot,Y,\\cdot)$. For $n\\ge3$, use II.9 to show $Q(X,Y)=c\\ip{X}{Y}$ on $G_{2,n}$ and determine $c$.",
+    "body": "Prove symmetry of $Q(X,Y)=\\tr(Z\\mapsto R(X,Z)Y)$. For $n\\ge3$, use the Grassmannian model from II.9 on real $2\\times(n-2)$ matrices with metric $\\ip{X}{Y}=\\tr(XY^t)$ and curvature $R(X,Z)Y=-(XZ^t-ZX^t)Y+Y(X^tZ-Z^tX)$. Prove $Q(X,Y)=c\\ip{X}{Y}$ and determine $c$.",
     "solution": [
       "Use the pair interchange symmetry first. Then compute the trace in the matrix-unit basis of II.9, with $m=n-2$.",
       "For each orthonormal $Z_i$, $(X,Z_i,Y,Z_i)=(Y,Z_i,X,Z_i)$. Summing gives $Q(X,Y)=Q(Y,X)$.",
@@ -475,7 +475,7 @@ const tasks = {
       "H1",
       "H2"
     ],
-    "body": "Vary the radial direction on a surface. Use the Jacobi equation to find $C$ in $L_r=2\\pi r+Cr^3+o(r^3)$ and recover $K(p)$.",
+    "body": "On a smooth Riemannian surface, let $L_r$ denote the circumference of a small geodesic circle of radius $r$ centred at $p$. Vary the radial direction and use the Jacobi equation to find $C$ in $L_r=2\\pi r+Cr^3+o(r^3)$. Recover the Gaussian curvature $K(p)$ from this limit.",
     "solution": [
       "On a surface, sweep unit-speed radial geodesics through an angle $\\theta$. The speed of the resulting circle is the norm of the angular Jacobi field.",
       "Choose an orthonormal basis $e_1,e_2$ at $p$. Set $u_\\theta=\\cos\\theta\\,e_1+\\sin\\theta\\,e_2$ and $\\gamma_\\theta(t)=\\exp_p(tu_\\theta)$. Then $J=\\partial_\\theta\\gamma_\\theta$ has $J(0)=0$ and $D_tJ(0)=\\partial_\\theta u_\\theta$ by symmetry of the connection.",

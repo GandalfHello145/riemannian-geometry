@@ -1,0 +1,102 @@
+/* Each homework and its companion share one continuous article. */
+.problem-row,.pair-nav,.cd-actions{display:flex;align-items:center}
+.problem-row{gap:16px;border-top:1px solid var(--line)}
+.problem-row:last-child{border-bottom:1px solid var(--line)}
+.problem-row .linkrow{border:0}
+.problem-row>a.quiet{font-size:13px;flex-shrink:0;gap:4px}
+.cd-actions{gap:1em}
+.cd-actions button+button{border-left:1px solid var(--line);padding-left:1.35em}
+.homework-paper{max-width:828px;padding-top:37px}
+.pair-nav{gap:25px;border-bottom:1px solid var(--line);padding-bottom:10px;justify-content:space-between}
+.pair-nav>a:first-child{margin-right:auto}
+.homework-paper .problemno{margin-top:27px}
+.exercise h1,.exercise h2{line-height:1.15;letter-spacing:-.02em;margin:.32em 0 .42em}
+.exercise h1{font-size:clamp(35px,4.2vw,47px)}
+.exercise h2{font-size:clamp(32px,3.8vw,42px)}
+.exercise .qtext{font-size:20px;line-height:1.58}
+.exercise .ruled>summary,.exercise .fullproof>summary{min-height:44px}
+.exercise .ruled{padding:1px 0}
+.exercise .fullproof>summary{font-size:20px;font-weight:700}
+.exercise .fullproof>summary small{font-weight:400}
+.proofTools{position:sticky;top:var(--head);z-index:5;background-color:var(--paper);padding:8px 0;gap:18px;border-block:1px solid var(--line)}
+.proof-spacer{flex:1}
+.proofTools button:last-child{margin-left:0}
+.proofTools .quiet{gap:5px;font-size:13px}
+.proofTools button .tex-ext{font-size:12px}
+.exercise .work{padding-left:0}
+.exercise .work p{margin:0;line-height:1.62}
+.exercise .work p+p,.numbered+p,.inproof+p{margin-top:.65em}
+.exercise .reasoning .proofLine{border-top:none}
+.exercise .proofLine+.proofLine{border-top:1px solid #e8e9e9}
+.exercise .proofLine>summary{font-size:1.07em;padding:20px 0 15px}
+.exercise .proofLine>summary .counter{min-width:1em}
+.exercise .proofLine[open]>summary{color:#102a47}
+.exercise .proofLine{scroll-margin-top:46px}
+.work .numbered{position:relative;padding-inline:2em;margin:.48em 0;break-inside:avoid}
+.numbered .eq-no{font-size:.87em;position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--muted)}
+.numbered .display{font-size:1.045em;padding:2px 0}
+.numbered .katex-display{margin:.44em 0}
+.exercise .work .inproof{margin:12px auto 4px;max-width:93%;break-inside:avoid}
+.inproof figcaption{font-size:.91em;line-height:1.52;color:#2d435a;text-align:left}
+.inproof figcaption b{font-style:normal}
+.work .qed{font-size:1em;line-height:.75;text-align:right;color:var(--ink);margin:7px 0}
+.examcheck{font-size:1em}
+.variant{border-top:1px solid #8799aa;margin-top:45px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.variant .problemno{color:var(--blue)}
+.exercise:focus{outline:none}
+@media(min-width:761px){.exercise .work p{text-align:justify;hyphens:auto}}
+@media(max-width:760px){
+ .homework-paper{padding-top:22px}
+ .exercise .qtext{font-size:18px}
+ .exercise .proofLine>summary{padding:16px 0 13px}
+ .exercise .fullproof>summary{font-size:18px}
+ .work .numbered{padding:0}
+ .numbered .eq-no{display:none}
+ .exercise .work .inproof{max-width:100%}
+ .variant{margin-top:30px}
+ .proofTools,.pair-nav{gap:15px}
+ .proofTools button .tex-ext{display:none}
+ .pair-nav .quiet,.proofTools .quiet{font-size:12px;gap:4px}
+ .pair-nav a:first-child{margin-right:0}
+ .cd-actions{gap:.65em}
+ .cd-actions button+button{padding-left:.88em}
+ .problem-row{gap:11px}
+ .problem-row .linkrow b{min-width:36px}
+ .problem-row>a.quiet{font-size:12px}
+ .tally{flex-wrap:wrap}
+}
+@media(max-width:410px){
+ .proofTools,.pair-nav{gap:9px}
+ .proof-spacer,.proofTools svg,.pair-nav svg{display:none}
+ .proofTools{justify-content:space-between}
+ .pair-nav .quiet,.proofTools .quiet{font-size:11.5px}
+ .cd-actions .quiet{font-size:12px}
+ .cd-actions{gap:.4em}
+ .cd-actions button+button{padding-left:.65em}
+ .routes .line{flex-wrap:wrap;gap:5px}
+}
+@media(max-width:345px){
+ .proofTools{gap:6px}
+ .pair-nav .quiet,.proofTools .quiet{font-size:11px}
+}
+@media print{
+ .homework-paper{max-width:none;padding:0}
+ .pair-nav,.linked-lessons,.proofTools,.exercise>.reveal,.qed+button,.cd-actions{display:none!important}
+ .exam-print .exercise:not(.onpaper){display:none}
+ .exercise h1,.exercise h2{font-size:20pt;break-after:avoid}
+ .homework-paper .problemno{margin-top:0}
+ .exercise .qtext{font-size:11pt}
+ .exercise .fullproof,.exercise .variant,.exercise .proofLine+.proofLine,.variant{border:0}
+ .variant{padding:0;margin:0}
+ .original.onpaper+.variant.onpaper{break-before:page}
+ .exercise .proofLine>summary,.exercise .fullproof>summary{padding:7px 0 5px;min-height:0;font-size:12pt}
+ .exercise .work p{line-height:1.35;text-align:justify}
+ .exercise .work{padding-bottom:3px}
+ .exercise .work .numbered{padding:0 2em;margin:.14em 0}
+ .numbered .eq-no{display:block}
+ .exercise .numbered .display{font-size:1em}
+ .inproof figcaption{font-size:10pt}
+ .work .qed{margin:2px 0}
+ .exercise .work p+p,.numbered+p,.inproof+p{margin-top:5px}
+ .inproof{break-inside:avoid}
+}

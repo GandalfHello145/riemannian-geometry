@@ -11,32 +11,13 @@ function equation(f, className=''){
 function paragraphs(parts){
   return parts.map(s=>s.startsWith('$$')&&s.endsWith('$$')?equation(s.slice(2,-2)):`<p>${tx(s)}</p>`).join('')
 }
-function diagramTeX(id,cover=false) {
-  const [A,f,B,l,r,C,h,D]=diagrams[id].arrows;
-  const lab=f=>cover?'?':f;
-  const arrow=f=>String.raw`\xrightarrow{\;\,${lab(f)}\,\;}`;
-  const v=(f,right=false)=>{
-    let a=String.raw`{\scriptstyle ${lab(f)}}`, b=String.raw`\phantom{${a}}`;
-    return String.raw`${right?b:a}\,\Big\downarrow\,${right?a:b}`;
-  };
-  if(!D)return String.raw`\begin{array}{ccc}
-    ${A}&${arrow(f)}&${B}\\[3pt]
-    &{\scriptstyle ${lab(l)}}\,\searrow&${v(r,true)}\\[3pt]
-    &&${C}
-    \end{array}`;
-  return String.raw`\begin{array}{ccc}
-    ${A}&${arrow(f)}&${B}\\[3pt]
-    ${v(l)}&&${v(r,true)}\\[3pt]
-    ${C}&${arrow(h)}&${D}
-    \end{array}`;
-}
 function routeDiagram(id,cover=false){
   const d=diagrams[id];
   return `<div class="routes" data-routes="${id}">
     <div class="line"><span class="label">${id} · Diagram</span>
-      <button class="quiet" data-lab aria-pressed="${cover}">${cover?'Reveal labels':'Cover labels'}</button></div>
+      <span class="cd-actions"><button class="quiet" data-tex-map aria-label="Download diagram as LaTeX">LaTeX</button><button class="quiet" data-lab aria-pressed="${cover}">${cover?'Reveal labels':'Cover labels'}</button></span></div>
     <h3>${d.name}</h3>
-    <div class="route-picture" aria-live="polite">${equation(diagramTeX(id,cover))}</div>
+    <div class="route-picture" aria-live="polite">${commutativeDiagram(d.arrows,cover)}</div>
     <p>${tx(d.prompt)}</p>
     <details class="reveal equation-check"><summary>${icon('right',16)} Compare the two paths</summary>
       ${equation(d.eq)}<p>${tx(d.answer)}</p>
@@ -57,22 +38,13 @@ function diagramDrill(id){
 function problemFigure(id){
  return `${routeDiagram(id)}<a class="quiet" href="#topic/${id}/diagram">Read ${topics[id].t} →</a>`
 }
-function extendedHomework(id){
-  const d=exam[id], j=homeworkDiagram[id], expanded=view[2]==='exam';
+function relatedFigures(id){
+  const j=homeworkDiagram[id];
   return `<details class="reveal ruled diagram-note"><summary>${icon('right')} Related diagrams</summary>
   <div class="scope"><label for="hw-figure">Topic</label><select id="hw-figure">
     ${[...new Set([j,...tasks[id].topics])].map(k=>`<option value="${k}">${k} · ${topics[k].t}</option>`).join('')}
   </select></div>
-  <div id="hw-routes">${problemFigure(j)}</div></details>
-  <details class="fullproof" ${expanded?'open':''}><summary>${icon('right')} Full exam solution <small>${d.steps.length} steps</small></summary>
-  <div class="proofTools"><button class="quiet" data-all-lines>Expand all</button><button class="quiet" data-fold-lines>Collapse all</button><button class="quiet" data-print-answer>${icon('print',15)} Print solution</button></div>
-  <div class="reasoning">${d.steps.map(([title,...parts],i)=>`<details class="proofLine" ${i===0||expanded?'open':''}>
-    <summary><span class="counter">${i+1}.</span><span>${esc(title)}</span>${icon('down',17)}</summary>
-    <div class="work">${paragraphs(parts)}
-    ${i+1<d.steps.length?`<button class="quiet nextLine" data-next-line>Next step ${icon('down',15)}</button>`:''}</div>
-    </details>`).join('')}</div>
-  <p class="examcheck"><strong>At the board.</strong> ${tx(d.check)}</p>
-  </details>`;
+  <div id="hw-routes">${problemFigure(j)}</div></details>`;
 }
 function questionDetails(id,category){
  const title=category==='exercise'?'Show every calculation':category==='proof'?'Read the full proof':'Review the definition and notation';
@@ -83,8 +55,8 @@ function questionDetails(id,category){
 }
 function examPractice(){
  return `<div class="examPractice"><div class="label">Exam rehearsal</div>
- <p>Pick a problem, write your solution and defend each step aloud. Then open the full calculation and check which hypotheses you used.</p>
- <div class="stepctrl"><button class="btn" data-draw>Draw a problem ${icon('next')}</button><a class="quiet" href="#diagrams/A1">Practise diagrams →</a></div></div>`
+ <p>Solve the original first. Then try the same argument with new data in the variant. Each has its own proof, diagram and LaTeX file.</p>
+ <div class="stepctrl"><button class="btn" data-draw>Draw a problem ${icon('next')}</button><button class="quiet" data-draw-variant>Draw a variant</button><a class="quiet" href="#diagrams/A1">Practise diagrams →</a></div></div>`
 }
 document.addEventListener('change',e=>{
   if(e.target.id==='hw-figure'&&ids.includes(e.target.value))$('#hw-routes').innerHTML=problemFigure(e.target.value);
@@ -96,7 +68,7 @@ document.addEventListener('click',e=>{
  const d=button.dataset;
  if('lab' in d){
    const el=button.closest('.routes'),cover=button.getAttribute('aria-pressed')!=='true';
-   el.querySelector('.route-picture').innerHTML=equation(diagramTeX(el.dataset.routes,cover));
+   el.querySelector('.cd-figure').dataset.covered=String(cover);
    button.textContent=cover?'Reveal labels':'Cover labels';
    button.setAttribute('aria-pressed',String(cover));
    if(cover)el.querySelector('.equation-check').open=false;
@@ -107,21 +79,16 @@ document.addEventListener('click',e=>{
    const next=button.closest('.proofLine').nextElementSibling;
    if(next){next.open=true;next.querySelector('summary').focus({preventScroll:true});next.scrollIntoView({block:'start'})}
  }
- if('allLines'in d||'foldLines'in d||'printAnswer'in d){
+ if('allLines'in d||'foldLines'in d){
    const lines=[...button.closest('.fullproof').querySelectorAll('.proofLine')];
-   const orig=lines.map(el=>el.open);
    lines.forEach(el=>el.open=!('foldLines'in d));
-   if('printAnswer'in d){
-     document.body.classList.add('exam-print');
-     window.addEventListener('afterprint',()=>{document.body.classList.remove('exam-print');lines.forEach((el,i)=>el.open=orig[i])},{once:true});
-     window.print();
-   }
  }
 });
 
 // Re-measure visible display formulas after navigation, disclosure and font loading.
 // Keep small type legible. Exceptionally long expressions can still be scrolled.
 function fitDisplays(){
+ alignDiagrams();
  const visible=[...document.querySelectorAll('main .display>.katex-display')].filter(k=>k.clientWidth);
  for(const k of visible)k.style.removeProperty('font-size');
  const sizes=visible.map(k=>[k,(k.parentElement.clientWidth-3)/k.scrollWidth]);

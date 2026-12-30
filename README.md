@@ -12,10 +12,14 @@ An interactive companion for written and oral examinations. The first page takes
 - **Course map** links mathematical statements to the lessons. Select a blue exercise number to go to a homework problem.
 - **[Diagram practice](https://gandalfhello145.github.io/riemannian-geometry/#diagrams/A3)** covers all 33 topics. Name the missing arrows, reveal the labels, then compare the paths. C4 asks when the triangle fails to commute.
 - **Practice** has 99 questions, including the 33-question definition round. Choose an argument in the proof round, then inspect the explanation for each option. Open the full proof or calculation to see the intermediate steps. Use 1, 2 or 3 for the visible choices.
-- **Homework** covers three problem sets with 28 condensed problems, hints, diagrams and both short and full solutions. Open [a problem about the Lie bracket](https://gandalfhello145.github.io/riemannian-geometry/#hw/I.6) or [a complete solution about small circles](https://gandalfhello145.github.io/riemannian-geometry/#hw/III.7/exam). Reveal one step at a time, expand all or print an individual solution.
+- **Homework** pairs each of the 28 original problems with a new variant. Every solution includes a labelled diagram at the step that uses it. The original and the variant have separate hints, solution steps and progress records. Open [a problem about the Lie bracket](https://gandalfhello145.github.io/riemannian-geometry/#hw/I.6) or [a complete solution about small circles](https://gandalfhello145.github.io/riemannian-geometry/#hw/III.7/exam). Reveal one step at a time or expand all. The [I.6 variant](https://gandalfhello145.github.io/riemannian-geometry/#hw/I.6/variant) uses the inverse flow and a concrete pair of vector fields. Choose Print solution for either exercise or Print both for the pair.
 - **Study plan** organizes a first pass over two days and a Friday review. A topic counts when the most recent answer in each category is correct.
 
 Use the slash key to search. Bookmarks, the current practice session and results live in this browser’s local storage. There is no remote database or analytics.
+
+## LaTeX articles
+
+Open a full solution and select LaTeX to download an editable, standalone article with numbered equations and a TikZ commutative diagram. The same control in a topic diagram exports the diagram, question and explanation. The files compile with pdfLaTeX and a standard TeX Live installation including Latin Modern, AMS math, mathtools and tikz-cd.
 
 ## Run or publish
 
@@ -32,8 +36,8 @@ Course references include the lecture notes on manifolds, vector fields, Frobeni
 ## Files
 
 - topics.js, homework.js and questions.js contain the mathematics. In the question data the first option is correct. The interface shuffles the options and preserves the matching explanations.
-- diagrams.js contains the path comparisons. The board files supply the written examples, calculations.js and proofs.js expand the two question types and exam1.js through exam3.js contain the homework derivations.
-- exam.js and exam.css implement the diagram drills, proof steps and print controls.
+- diagrams.js contains the path comparisons. The board files supply the written examples, calculations.js and proofs.js expand the two question types and exam1.js through exam3.js contain the homework derivations. The matching parallel1.js through parallel3.js supply the practice problems.
+- exam.js and exam.css implement the diagram drills. The article files handle proofs, independent practice and printing. commute.js lays out labels, figures-proof.js and figures-variant.js connect diagrams to individual proof steps, and latex.js exports the articles.
 - reader.js and reader.css implement the article layout, routing, search, quizzes and progress.
 - map.js, figures.js, saddle.js, lengths.js, great.js and circles.js draw the interactive figures.
 - The mathematical typesetting and fonts are bundled. Third-party notices are in NOTICES.txt.
